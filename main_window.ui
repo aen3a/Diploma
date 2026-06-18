@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1200</width>
+    <height>700</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>Автосервис "ТВ" - Учет запчастей и склад</string>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">
+    /* Общий фон главного окна */
+    QMainWindow {
+        background-color: #F0F4FF;
+    }
+    /* Группы и виджеты */
+    QGroupBox {
+        background-color: #FFFFFF;
+        border: 1px solid #C5D3F0;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-weight: bold;
+        color: #1A2340;
+    }
+    QGroupBox::title {
+        subcontrol-origin: margin;
+        left: 10px;
+        padding: 0 5px 0 5px;
+        color: #1A2340;
+    }
+    /* Кнопки — синие, белый текст */
+    QPushButton {
+        background-color: #2563EB;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 18px;
+        font-weight: 600;
+        font-size: 13px;
+        min-height: 32px;
+    }
+    QPushButton:hover {
+        background-color: #1D4ED8;
+    }
+    QPushButton:pressed {
+        background-color: #1E40AF;
+    }
+    QPushButton:disabled {
+        background-color: #93C5FD;
+        color: #EFF6FF;
+    }
+    /* Вкладки — как в main_zapis.py */
+    QTabWidget::pane {
+        border: 2px solid #C5D3F0;
+        border-radius: 8px;
+        background: #FFFFFF;
+    }
+    QTabBar::tab {
+        background: #D6E2FF;
+        color: #1A2340;
+        padding: 8px 22px;
+        margin-right: 3px;
+        border-top-left-radius: 7px;
+        border-top-right-radius: 7px;
+        font-weight: 600;
+        font-size: 13px;
+    }
+    QTabBar::tab:selected {
+        background: #2563EB;
+        color: #FFFFFF;
+    }
+    QTabBar::tab:hover:!selected {
+        background: #BFCFFF;
+    }
+    /* Таблицы */
+    QTableWidget {
+        background-color: #FFFFFF;
+        alternate-background-color: #EEF3FF;
+        border: 1.5px solid #C5D3F0;
+        border-radius: 7px;
+        gridline-color: #DBEAFE;
+        selection-background-color: #2563EB;
+        selection-color: #FFFFFF;
+    }
+    QTableWidget::item {
+        padding: 5px 8px;
+        color: #1A2340;
+    }
+    QTableWidget::item:selected {
+        background-color: #2563EB;
+        color: #FFFFFF;
+    }
+    /* Заголовки таблиц */
+    QHeaderView::section {
+        background-color: #2563EB;
+        color: #FFFFFF;
+        padding: 7px 10px;
+        border: none;
+        font-weight: 700;
+        font-size: 13px;
+    }
+    QHeaderView::section:first {
+        border-top-left-radius: 6px;
+    }
+    QHeaderView::section:last {
+        border-top-right-radius: 6px;
+    }
+    /* Поля ввода, комбобоксы */
+    QLineEdit, QComboBox, QSpinBox, QDoubleSpinBox, QDateEdit, QTextEdit {
+        background-color: #FFFFFF;
+        color: #1A2340;
+        border: 1.5px solid #BFDBFE;
+        border-radius: 5px;
+        padding: 5px 8px;
+        selection-background-color: #2563EB;
+    }
+    QLineEdit:focus, QComboBox:focus, QSpinBox:focus, QDoubleSpinBox:focus, QDateEdit:focus {
+        border-color: #2563EB;
+    }
+    QLineEdit:disabled, QTextEdit:disabled, QTimeEdit:disabled,
+    QDateEdit:disabled, QComboBox:disabled {
+        background-color: #E8EFFF;
+        color: #94A3B8;
+    }
+    QComboBox::drop-down {
+        border: none;
+        width: 24px;
+    }
+    QComboBox QAbstractItemView {
+        background: #FFFFFF;
+        border: 1.5px solid #BFDBFE;
+        border-radius: 5px;
+        selection-background-color: #2563EB;
+        selection-color: #FFFFFF;
+        padding: 2px;
+    }
+    /* Метки */
+    QLabel {
+        color: #1A2340;
+    }
+    /* Меню */
+    QMenuBar {
+        background-color: #F0F4FF;
+        color: #1A2340;
+    }
+    QMenuBar::item:selected {
+        background-color: #2563EB;
+        color: white;
+    }
+    QMenu {
+        background-color: #FFFFFF;
+        color: #1A2340;
+        border: 1px solid #C5D3F0;
+    }
+    QMenu::item:selected {
+        background-color: #2563EB;
+        color: white;
+    }
+    /* Строка статуса */
+    QStatusBar {
+        background-color: #F0F4FF;
+        color: #1A2340;
+    }
+    /* Календарь */
+    QCalendarWidget QWidget {
+        background-color: #FFFFFF;
+    }
+    QCalendarWidget QAbstractItemView {
+        background-color: #FFFFFF;
+        selection-background-color: #2563EB;
+        selection-color: #FFFFFF;
+    }
+    QCalendarWidget QToolButton {
+        background-color: #2563EB;
+        color: #FFFFFF;
+        border-radius: 4px;
+        padding: 4px 8px;
+        font-weight: 600;
+    }
+    QCalendarWidget QToolButton:hover {
+        background-color: #1D4ED8;
+    }
+    QCalendarWidget #qt_calendar_navigationbar {
+        background-color: #1D4ED8;
+        padding: 4px;
+        border-radius: 6px;
+    }
+    /* Диалоги */
+    QDialog {
+        background-color: #F0F4FF;
+    }
+    /* Чекбоксы */
+    QCheckBox::indicator {
+        width: 16px;
+        height: 16px;
+        border: 2px solid #2563EB;
+        border-radius: 3px;
+        background: #FFFFFF;
+    }
+    QCheckBox::indicator:checked {
+        background-color: #2563EB;
+    }
+    /* Скроллбары */
+    QScrollBar:vertical {
+        background: #EEF3FF;
+        width: 8px;
+        border-radius: 4px;
+    }
+    QScrollBar::handle:vertical {
+        background: #93C5FD;
+        border-radius: 4px;
+        min-height: 30px;
+    }
+    QScrollBar::handle:vertical:hover {
+        background: #2563EB;
+    }
+    QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+        height: 0px;
+    }
+    /* Специальный стиль для поиска */
+    QLineEdit#search_edit {
+        background-color: #FFFFFF;
+        border: 1.5px solid #2563EB;
+        border-radius: 16px;
+        padding: 5px 14px;
+    }
+    /* Сообщения */
+    QMessageBox {
+        background-color: #F0F4FF;
+    }
+    QMessageBox QPushButton {
+        min-width: 80px;
+    }
+   </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="verticalLayout">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <!-- Вкладка 1: Справочник запчастей -->
+      <widget class="QWidget" name="tabParts">
+       <attribute name="title">
+        <string>Справочник запчастей</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_2">
+        <item>
+         <widget class="QGroupBox" name="groupBoxSearch">
+          <property name="title">
+           <string>Поиск и фильтрация</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelArticle">
+             <property name="text">
+              <string>Артикул:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEditArticleSearch"/>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="labelName">
+             <property name="text">
+              <string>Название:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QLineEdit" name="lineEditNameSearch"/>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="labelManufacturer">
+             <property name="text">
+              <string>Производитель:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QLineEdit" name="lineEditManufacturerSearch"/>
+           </item>
+           <item row="0" column="6">
+            <widget class="QPushButton" name="btnSearchParts">
+             <property name="text">
+              <string>Поиск</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="7">
+            <widget class="QPushButton" name="btnClearSearch">
+             <property name="text">
+              <string>Очистить</string>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="tableViewParts"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <item>
+           <widget class="QPushButton" name="btnAddPart">
+            <property name="text">
+             <string>Добавить</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnEditPart">
+            <property name="text">
+             <string>✏ Редактировать</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnDeletePart">
+            <property name="text">
+             <string>Удалить</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <!-- Вкладка 2: Остатки на складе -->
+      <widget class="QWidget" name="tabStock">
+       <attribute name="title">
+        <string>Остатки на складе</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_3">
+        <item>
+         <widget class="QTableWidget" name="tableViewStock"/>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QPushButton" name="btnRefreshStock">
+            <property name="text">
+             <string>Обновить</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="btnExportStock">
+            <property name="text">
+             <string>Экспорт в Excel</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="horizontalSpacer_2">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <!-- Вкладка 3: Приход запчастей -->
+      <widget class="QWidget" name="tabIncoming">
+       <attribute name="title">
+        <string>Приход запчастей</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_4">
+        <item>
+         <widget class="QGroupBox" name="groupBoxIncomingHeader">
+          <property name="title">
+           <string>Параметры документа прихода</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_2">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelDocNumber">
+             <property name="text">
+              <string>Номер:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEditDocNumber"/>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="labelDocDate">
+             <property name="text">
+              <string>Дата:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QDateEdit" name="dateEditDocDate">
+             <property name="date">
+              <date>2024-01-01</date>
+             </property>
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="labelSupplier">
+             <property name="text">
+              <string>Поставщик:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QComboBox" name="comboBoxSupplier"/>
+           </item>
+           <item row="1" column="0" colspan="6">
+            <widget class="QTableWidget" name="tableIncomingItems">
+             <property name="columnCount">
+              <number>6</number>
+             </property>
+             <attribute name="horizontalHeaderLabels">
+              <stringlist>
+               <string>Артикул</string>
+               <string>Запчасть</string>
+               <string>Кол-во</string>
+               <string>Цена</string>
+               <string>Сумма</string>
+               <string>Ячейка</string>
+              </stringlist>
+             </attribute>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="6">
+            <layout class="QHBoxLayout" name="horizontalLayout_3">
+             <item>
+              <widget class="QPushButton" name="btnAddIncomingItem">
+               <property name="text">
+                <string>Добавить строку</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnRemoveIncomingItem">
+               <property name="text">
+                <string>Удалить строку</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_3">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelTotalAmount">
+               <property name="text">
+                <string>Итого: 0.00 руб.</string>
+               </property>
+               <property name="font">
+                <font>
+                 <pointsize>12</pointsize>
+                 <weight>75</weight>
+                 <bold>true</bold>
+                </font>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item row="3" column="0" colspan="6">
+            <layout class="QHBoxLayout" name="horizontalLayout_4">
+             <item>
+              <widget class="QPushButton" name="btnSaveIncoming">
+               <property name="text">
+                <string>Сохранить и провести</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnClearIncoming">
+               <property name="text">
+                <string>Очистить</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_4">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <!-- Вкладка 4: Выдача запчастей -->
+      <widget class="QWidget" name="tabOutgoing">
+       <attribute name="title">
+        <string>Выдача запчастей</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_5">
+        <item>
+         <widget class="QGroupBox" name="groupBoxOutgoingHeader">
+          <property name="title">
+           <string>Параметры выдачи</string>
+          </property>
+          <layout class="QGridLayout" name="gridLayout_3">
+           <item row="0" column="0">
+            <widget class="QLabel" name="labelOutDocNumber">
+             <property name="text">
+              <string>Номер:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="1">
+            <widget class="QLineEdit" name="lineEditOutDocNumber"/>
+           </item>
+           <item row="0" column="2">
+            <widget class="QLabel" name="labelOutDocDate">
+             <property name="text">
+              <string>Дата:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="3">
+            <widget class="QDateEdit" name="dateEditOutDocDate">
+             <property name="date">
+              <date>2024-01-01</date>
+             </property>
+             <property name="calendarPopup">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="4">
+            <widget class="QLabel" name="labelIssuedTo">
+             <property name="text">
+              <string>Кому:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="5">
+            <widget class="QLineEdit" name="lineEditIssuedTo"/>
+           </item>
+           <item row="0" column="6">
+            <widget class="QLabel" name="labelIssuedType">
+             <property name="text">
+              <string>Тип:</string>
+             </property>
+            </widget>
+           </item>
+           <item row="0" column="7">
+            <widget class="QComboBox" name="comboBoxIssuedType">
+             <item>
+              <property name="text">
+               <string>Мастер</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Клиент</string>
+              </property>
+             </item>
+             <item>
+              <property name="text">
+               <string>Другое</string>
+              </property>
+             </item>
+            </widget>
+           </item>
+           <item row="1" column="0" colspan="8">
+            <widget class="QTableWidget" name="tableOutgoingItems">
+             <property name="columnCount">
+              <number>5</number>
+             </property>
+             <attribute name="horizontalHeaderLabels">
+              <stringlist>
+               <string>Артикул</string>
+               <string>Запчасть</string>
+               <string>Доступно</string>
+               <string>Кол-во</string>
+               <string>Цена</string>
+              </stringlist>
+             </attribute>
+            </widget>
+           </item>
+           <item row="2" column="0" colspan="8">
+            <layout class="QHBoxLayout" name="horizontalLayout_5">
+             <item>
+              <widget class="QPushButton" name="btnAddOutgoingItem">
+               <property name="text">
+                <string>Добавить строку</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnRemoveOutgoingItem">
+               <property name="text">
+                <string>Удалить строку</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_5">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+           <item row="3" column="0" colspan="8">
+            <layout class="QHBoxLayout" name="horizontalLayout_6">
+             <item>
+              <widget class="QPushButton" name="btnCheckAvailability">
+               <property name="text">
+                <string>Проверить остатки</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnSaveOutgoing">
+               <property name="text">
+                <string>Оформить выдачу</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnClearOutgoing">
+               <property name="text">
+                <string>Очистить</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_6">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <!-- Вкладка 5: Инвентаризация -->
+      <widget class="QWidget" name="tabInventory">
+       <attribute name="title">
+        <string>Инвентаризация</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_6">
+        <item>
+         <widget class="QGroupBox" name="groupBoxInventory">
+          <property name="title">
+           <string>Инвентаризация склада</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_7">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_7">
+             <item>
+              <widget class="QLabel" name="labelInventoryNumber">
+               <property name="text">
+                <string>Номер инвентаризации:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="lineEditInventoryNumber"/>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelInventoryDate">
+               <property name="text">
+                <string>Дата:</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="dateEditInventoryDate">
+               <property name="date">
+                <date>2024-01-01</date>
+               </property>
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnCreateInventory">
+               <property name="text">
+                <string>Создать инвентаризацию</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableInventory">
+             <property name="columnCount">
+              <number>6</number>
+             </property>
+             <attribute name="horizontalHeaderLabels">
+              <stringlist>
+               <string>Артикул</string>
+               <string>Запчасть</string>
+               <string>Системное кол-во</string>
+               <string>Фактическое кол-во</string>
+               <string>Разница</string>
+               <string>Статус</string>
+              </stringlist>
+             </attribute>
+            </widget>
+           </item>
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_8">
+             <item>
+              <widget class="QPushButton" name="btnCompleteInventory">
+               <property name="text">
+                <string>Завершить инвентаризацию</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnCancelInventory">
+               <property name="text">
+                <string>Отменить</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnApplyInventory">
+               <property name="text">
+                <string>Применить корректировки</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <spacer name="horizontalSpacer_7">
+               <property name="orientation">
+                <enum>Qt::Horizontal</enum>
+               </property>
+               <property name="sizeHint" stdset="0">
+                <size>
+                 <width>40</width>
+                 <height>20</height>
+                </size>
+               </property>
+              </spacer>
+             </item>
+            </layout>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <!-- Вкладка 6: Отчёты -->
+      <widget class="QWidget" name="tabReports">
+       <attribute name="title">
+        <string>Отчёты</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout_8">
+        <item>
+         <widget class="QGroupBox" name="groupBoxReports">
+          <property name="title">
+           <string>Генерация отчетов</string>
+          </property>
+          <layout class="QVBoxLayout" name="verticalLayout_9">
+           <item>
+            <layout class="QHBoxLayout" name="horizontalLayout_9">
+             <item>
+              <widget class="QComboBox" name="comboBoxReportType">
+               <item>
+                <property name="text">
+                 <string>Топ запчастей по выдаче</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Остатки ниже минимума</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Движение за период</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="dateEditReportStart">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="labelReportTo">
+               <property name="text">
+                <string>→</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QDateEdit" name="dateEditReportEnd">
+               <property name="calendarPopup">
+                <bool>true</bool>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnGenerateReport">
+               <property name="text">
+                <string>Сформировать</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QPushButton" name="btnExportReport">
+               <property name="text">
+                <string>Экспорт</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </item>
+           <item>
+            <widget class="QTableWidget" name="tableViewReport">
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1200</width>
+     <height>22</height>
+    </rect>
+   </property>
+   <widget class="QMenu" name="menuFile">
+    <property name="title">
+     <string>Файл</string>
+    </property>
+    <addaction name="actionExit"/>
+   </widget>
+   <widget class="QMenu" name="menuHelp">
+    <property name="title">
+     <string>Помощь</string>
+    </property>
+    <addaction name="actionAbout"/>
+   </widget>
+   <addaction name="menuFile"/>
+   <addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionExit">
+   <property name="text">
+    <string>Выход</string>
+   </property>
+  </action>
+  <action name="actionAbout">
+   <property name="text">
+    <string>О программе</string>
+   </property>
+  </action>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
